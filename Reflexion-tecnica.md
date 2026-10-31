@@ -2,6 +2,14 @@
 
 [Inicio](https://github.com/MarshallGomez1103/DYAS-DevSecOps/wiki/Home) · [Pipeline](https://github.com/MarshallGomez1103/DYAS-DevSecOps/wiki/Pipeline) · [Arquitectura y SLO](https://github.com/MarshallGomez1103/DYAS-DevSecOps/wiki/Arquitectura-y-SLO) · [Seguridad](https://github.com/MarshallGomez1103/DYAS-DevSecOps/wiki/Controles-de-seguridad) · [Despliegue](https://github.com/MarshallGomez1103/DYAS-DevSecOps/wiki/Despliegue-y-reversion)
 
+## Aprendizajes del taller
+
+En este taller aprendí a utilizar GitHub Actions para automatizar la construcción de la aplicación, las pruebas, la medición de cobertura y la verificación de arquitectura. Comprendí que los trabajos se ejecutan en runners y que los controles de CI permiten revisar los cambios antes de integrarlos. El dominio alcanzó un 100 % de cobertura de líneas en la ejecución observada, aunque la cobertura por sí sola no garantiza que todos los casos estén bien comprobados.
+
+También entendí que CodeQL, Trivy y Gitleaks revisan riesgos diferentes y que una regla de arquitectura puede comprobarse automáticamente. En el ejercicio con ArchUnit, el control falló cuando el dominio pasó a depender de Spring y volvió a pasar después de restaurar la implementación. Al proteger `main`, observé cómo un pull request, las comprobaciones y una aprobación ayudan a controlar los cambios; la revisión de Copilot fue útil en este proceso.
+
+La CI y la publicación de la imagen en GHCR funcionaron. El despliegue automático desde GitHub quedó sin verificar; las pruebas de humo, la carga y la reversión que se presentan en esta wiki se realizaron localmente.
+
 ## Qué detecta cada análisis
 
 SAST analiza el código de la aplicación sin depender de una ejecución del flujo: en este taller, CodeQL señaló que la protección CSRF está desactivada. SCA examina componentes de terceros: Trivy detectó la versión vulnerable de `commons-text` añadida para la prueba. El análisis de imagen revisa lo que quedó empaquetado en el contenedor, incluidos el sistema base y las bibliotecas; en el mismo ejercicio encontró `commons-text` dentro de `app.jar`.
@@ -15,6 +23,8 @@ Gitleaks busca valores en los commits alcanzables del historial descargado. En e
 ## Diferencia entre umbrales
 
 El control de dependencias detiene la CI por vulnerabilidades HIGH o CRITICAL con corrección disponible, mientras que el control de imagen se configura para CRITICAL con corrección disponible. La imagen también contiene paquetes del sistema base, cuya actualización puede depender de que el proveedor publique una nueva versión. Un umbral menos estricto permite continuar ante ciertos hallazgos, pero deja riesgos que deben revisarse en el reporte completo y gestionarse según el contexto de uso.
+
+En mi proyecto preferiría detener la publicación si la imagen tiene una vulnerabilidad alta para la que ya existe una solución. Si la vulnerabilidad es conocida, podría aprovecharse contra una aplicación en uso; por eso considero más seguro corregirla y verificar de nuevo antes de publicar. Esta es una decisión que aplicaría en mi proyecto: el umbral de imagen de este taller se mantuvo en CRITICAL con corrección disponible.
 
 ## Riesgo del runner
 
