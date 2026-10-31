@@ -1,1 +1,30 @@
-Welcome to the DYAS-DevSecOps wiki!
+# Taller de DevSecOps y despliegue continuo
+
+- **Estudiante:** Elioth Gomez · [eliothgomo@unisabana.edu.co](mailto:eliothgomo@unisabana.edu.co)
+- **Asignatura:** Diseño y Arquitectura de Software
+- **Repositorio:** [DYAS-DevSecOps](https://github.com/MarshallGomez1103/DYAS-DevSecOps)
+
+El taller aplica integración de seguridad y verificación arquitectónica al servicio de reservas de salas de estudio, una API con Java 21, Spring Boot, PostgreSQL y arquitectura hexagonal. El pipeline construye y prueba la aplicación, ejecuta controles de seguridad y publica una imagen de contenedor versionada.
+
+La solución parte del material académico diseñado por el profesor César Augusto Vega Fernández y distribuido bajo la licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es). Sobre esa base se configuró el fork, se protegió `main`, se habilitaron los controles y se realizaron los ejercicios de fallos intencionales y las pruebas locales documentadas en esta wiki.
+
+## Contenido
+
+1. [Pipeline y protección de la rama](https://github.com/MarshallGomez1103/DYAS-DevSecOps/wiki/Pipeline)
+2. [Arquitectura y objetivo de servicio](https://github.com/MarshallGomez1103/DYAS-DevSecOps/wiki/Arquitectura-y-SLO)
+3. [Controles de seguridad](https://github.com/MarshallGomez1103/DYAS-DevSecOps/wiki/Controles-de-seguridad)
+4. [Despliegue y reversión](https://github.com/MarshallGomez1103/DYAS-DevSecOps/wiki/Despliegue-y-reversion)
+5. [Reflexión técnica](https://github.com/MarshallGomez1103/DYAS-DevSecOps/wiki/Reflexion-tecnica)
+
+## Estado de las verificaciones
+
+| Componente | Resultado observado |
+|---|---|
+| Pruebas y cobertura | `mvn verify` terminó correctamente; la ejecución de CI reportó 100 % de líneas del dominio. |
+| Arquitectura | ArchUnit detectó una infracción introducida en una rama de prueba; tras restaurar el código, la ejecución pasó. |
+| Seguridad | SCA, imagen, secretos y SAST detectaron los problemas introducidos en los ejercicios. Los cuatro pull requests de demostración se cerraron sin fusionar. |
+| Imagen | CD publicó en GHCR una imagen con versión y SHA, firmada y con un SBOM adjunto. |
+| Prueba de servicio y reversión | Se ejecutaron localmente la prueba de humo, la carga de k6 y una reversión de `v2` a `v1`. |
+| Despliegue automático | El job **Desplegar y verificar** se omitió; no se registró un runner autohospedado ni se verificó el despliegue desde GitHub. |
+
+La documentación distingue las pruebas locales de las ejecuciones de GitHub Actions y conserva los enlaces a las corridas originales. Los resultados de una ejecución describen esa corrida y no garantizan la ausencia de todos los defectos.
