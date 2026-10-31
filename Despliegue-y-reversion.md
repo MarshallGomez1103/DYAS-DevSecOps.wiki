@@ -26,10 +26,16 @@ Después de desplegar `v2`, se ejecutó `scripts/rollback.sh` y se volvió a `re
 
 La imagen es un recorte de la salida de terminal que conserva el resultado y omite la ruta local del directorio de estado. Esta evidencia corresponde a una reversión **local**, no a la reversión manual o automática desde GitHub Actions.
 
+## Reversión manual desde GitHub Actions
+
+Con el workflow de la rama de ajustes y un runner temporal se verificó la firma de la imagen `sha-cb03f94`, se desplegó y pasó la prueba de humo en [esta ejecución](https://github.com/MarshallGomez1103/DYAS-DevSecOps/actions/runs/41237237322). Después, una [segunda ejecución](https://github.com/MarshallGomez1103/DYAS-DevSecOps/actions/runs/41237389940) verificó la firma y volvió a la imagen anterior `sha-6c3c060`; la prueba de humo pasó y `/actuator/info` confirmó la versión `1.0.0+sha.6c3c060`.
+
+Cada runner se registró para un solo trabajo y se retiró al terminar. Estas ejecuciones se hicieron desde la rama del [PR #10](https://github.com/MarshallGomez1103/DYAS-DevSecOps/pull/10); no son una prueba del despliegue automático en `main`.
+
 ## Límite del despliegue automático
 
-En la ejecución de CD documentada, **Desplegar y verificar** y **Reversión manual** aparecieron omitidos. Posteriormente se configuró el environment `produccion` y se registró un runner temporal para un solo trabajo; permanece apagado. En consecuencia, aún no hay evidencia de despliegue automático, prueba de humo o SLO ejecutados en ese job, ni de un tag Git de versión desplegado.
+En la ejecución de CD inicial, **Desplegar y verificar** y **Reversión manual** aparecieron omitidos. Posteriormente se configuró el environment `produccion` y se probaron las reversiones manuales descritas arriba. Aún no hay evidencia de despliegue automático, prueba de humo o SLO ejecutados en el job **Desplegar y verificar**, ni de un tag Git de versión desplegado.
 
 Se preparó una configuración para separar los contenedores y el volumen del despliegue de los usados en el entorno local, y limitar los puertos a la máquina. En una prueba local de esta configuración se desplegaron `reservas:v1` y `reservas:v2`, pasaron las pruebas de humo y se revirtió a `v1`. En 30 segundos, k6 registró 816 comprobaciones exitosas y p95 de 8,07 ms. El cambio está pendiente de integración en el [PR #10](https://github.com/MarshallGomez1103/DYAS-DevSecOps/pull/10); esta prueba no equivale a una ejecución desde GitHub.
 
-El workflow prevé comprobar la firma antes de desplegar y revertir si falla la verificación. Esos pasos están definidos en el repositorio, pero su ejecución en el runner es independiente de la publicación exitosa en GHCR y no quedó demostrada en esta corrida.
+El workflow prevé comprobar la firma antes del despliegue automático y revertir si falla la verificación. La publicación exitosa en GHCR no demuestra por sí sola que esos pasos automáticos se hayan ejecutado.
