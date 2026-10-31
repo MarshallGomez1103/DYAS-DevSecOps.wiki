@@ -28,7 +28,7 @@ En mi proyecto preferiría detener la publicación si la imagen tiene una vulner
 
 ## Riesgo del runner
 
-Me preocupa que, después de entregar la actividad, pueda olvidar desactivar el runner o revisar la configuración del repositorio y que alguien llegue a ejecutar código malicioso en mi computador. Aunque eso no necesariamente ocurriría, por prevención decidí no instalar el runner en mi equipo. Una máquina virtual aislada habría sido una alternativa, pero no se preparó ni se utilizó en este taller. Por eso el despliegue automático desde GitHub queda sin verificar.
+Me preocupa que, después de entregar la actividad, pueda olvidar desactivar el runner o revisar la configuración del repositorio y que alguien llegue a ejecutar código malicioso en mi computador. Inicialmente decidí no instalarlo; después opté por preparar un runner temporal para un solo trabajo y mantenerlo apagado hasta usarlo. Una máquina virtual aislada habría sido una alternativa, pero no se preparó ni se utilizó en este taller. El acceso del runner a Docker sigue suponiendo privilegios amplios sobre el equipo, por lo que el riesgo no desaparece. El despliegue automático desde GitHub sigue sin verificar.
 
 ## Entrega continua y despliegue continuo
 

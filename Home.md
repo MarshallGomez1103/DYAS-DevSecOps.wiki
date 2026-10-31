@@ -25,6 +25,6 @@ La solución parte del material académico diseñado por el profesor César Augu
 | Seguridad | SCA, imagen, secretos y SAST detectaron los problemas introducidos en los ejercicios. Los cuatro pull requests de demostración se cerraron sin fusionar. |
 | Imagen | CD publicó en GHCR una imagen con versión y SHA, firmada y con un SBOM adjunto. |
 | Prueba de servicio y reversión | Se ejecutaron localmente la prueba de humo, la carga de k6 y una reversión de `v2` a `v1`. |
-| Despliegue automático | El job **Desplegar y verificar** se omitió; no se registró un runner autohospedado ni se verificó el despliegue desde GitHub. |
+| Despliegue automático | El job **Desplegar y verificar** se omitió en la ejecución documentada. Posteriormente se registró un runner temporal, que permanece apagado; el despliegue desde GitHub sigue sin verificarse. |
 
 La documentación distingue las pruebas locales de las ejecuciones de GitHub Actions y conserva los enlaces a las corridas originales. Los resultados de una ejecución describen esa corrida y no garantizan la ausencia de todos los defectos.

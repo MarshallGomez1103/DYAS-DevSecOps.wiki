@@ -28,6 +28,8 @@ La imagen es un recorte de la salida de terminal que conserva el resultado y omi
 
 ## Límite del despliegue automático
 
-En la ejecución de CD, **Desplegar y verificar** y **Reversión manual** aparecieron omitidos. No se registró un runner autohospedado ni se configuró una ejecución del environment `produccion` para este despliegue. En consecuencia, no hay evidencia de despliegue automático, prueba de humo o SLO ejecutados en ese job, ni de un tag Git de versión desplegado.
+En la ejecución de CD documentada, **Desplegar y verificar** y **Reversión manual** aparecieron omitidos. Posteriormente se configuró el environment `produccion` y se registró un runner temporal para un solo trabajo; permanece apagado. En consecuencia, aún no hay evidencia de despliegue automático, prueba de humo o SLO ejecutados en ese job, ni de un tag Git de versión desplegado.
+
+Se preparó una configuración para separar los contenedores y el volumen del despliegue de los usados en el entorno local, y limitar los puertos a la máquina. En una prueba local de esta configuración se desplegaron `reservas:v1` y `reservas:v2`, pasaron las pruebas de humo y se revirtió a `v1`. En 30 segundos, k6 registró 816 comprobaciones exitosas y p95 de 8,07 ms. El cambio está pendiente de integración en el [PR #10](https://github.com/MarshallGomez1103/DYAS-DevSecOps/pull/10); esta prueba no equivale a una ejecución desde GitHub.
 
 El workflow prevé comprobar la firma antes de desplegar y revertir si falla la verificación. Esos pasos están definidos en el repositorio, pero su ejecución en el runner es independiente de la publicación exitosa en GHCR y no quedó demostrada en esta corrida.
