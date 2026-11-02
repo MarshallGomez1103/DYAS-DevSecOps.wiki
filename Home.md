@@ -25,6 +25,6 @@ La solución parte del material académico diseñado por el profesor César Augu
 | Seguridad | SCA, imagen, secretos y SAST detectaron los problemas introducidos en los ejercicios. Los cuatro pull requests de demostración se cerraron sin fusionar. |
 | Imagen | CD publicó en GHCR una imagen con versión y SHA, firmada y con un SBOM adjunto. |
 | Prueba de servicio y reversión | Se ejecutaron localmente la prueba de humo y k6; también se comprobó una reversión entre imágenes firmadas desde GitHub Actions, con humo en verde. |
-| Despliegue automático | El job **Desplegar y verificar** se omitió en la ejecución documentada. El despliegue automático y el SLO desde ese job siguen sin verificarse. |
+| Despliegue automático | El tag de prueba `v0.0.1` activó el despliegue desde la rama de ajustes: la firma, el humo y el SLO pasaron en [GitHub Actions](https://github.com/MarshallGomez1103/DYAS-DevSecOps/actions/runs/41238550171/attempts/2). El ajuste sigue pendiente de integración a `main`. |
 
 La documentación distingue las pruebas locales de las ejecuciones de GitHub Actions y conserva los enlaces a las corridas originales. Los resultados de una ejecución describen esa corrida y no garantizan la ausencia de todos los defectos.

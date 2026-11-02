@@ -8,7 +8,7 @@ En este taller aprendí a utilizar GitHub Actions para automatizar la construcci
 
 También entendí que CodeQL, Trivy y Gitleaks revisan riesgos diferentes y que una regla de arquitectura puede comprobarse automáticamente. En el ejercicio con ArchUnit, el control falló cuando el dominio pasó a depender de Spring y volvió a pasar después de restaurar la implementación. Al proteger `main`, observé cómo un pull request, las comprobaciones y una aprobación ayudan a controlar los cambios; la revisión de Copilot fue útil en este proceso.
 
-La CI y la publicación de la imagen en GHCR funcionaron. Además de las pruebas locales, se verificaron firmas y una reversión manual desde GitHub Actions con prueba de humo. El despliegue automático y el SLO dentro de ese job siguen sin verificarse.
+La CI y la publicación de la imagen en GHCR funcionaron. Además de las pruebas locales, se verificaron firmas y una reversión manual desde GitHub Actions con prueba de humo. Un reintento del despliegue automático para un tag de prueba también completó el humo y el SLO; se ejecutó con la configuración de una rama de ajustes que aún no está integrada en `main`.
 
 ## Qué detecta cada análisis
 
@@ -28,7 +28,7 @@ En mi proyecto preferiría detener la publicación si la imagen tiene una vulner
 
 ## Riesgo del runner
 
-Me preocupa que, después de entregar la actividad, pueda olvidar desactivar el runner o revisar la configuración del repositorio y que alguien llegue a ejecutar código malicioso en mi computador. Inicialmente decidí no instalarlo; después opté por usar runners temporales, cada uno limitado a un trabajo y retirado al terminar. Una máquina virtual aislada habría sido una alternativa, pero no se preparó ni se utilizó en este taller. El acceso del runner a Docker sigue suponiendo privilegios amplios sobre el equipo, por lo que el riesgo no desaparece. El despliegue automático desde GitHub sigue sin verificar.
+Me preocupa que, después de entregar la actividad, pueda olvidar desactivar el runner o revisar la configuración del repositorio y que alguien llegue a ejecutar código malicioso en mi computador. Inicialmente decidí no instalarlo; después opté por usar runners temporales, cada uno limitado a un trabajo y retirado al terminar. Una máquina virtual aislada habría sido una alternativa, pero no se preparó ni se utilizó en este taller. El acceso del runner a Docker sigue suponiendo privilegios amplios sobre el equipo, por lo que el riesgo no desaparece.
 
 ## Entrega continua y despliegue continuo
 

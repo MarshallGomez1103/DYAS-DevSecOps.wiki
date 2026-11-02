@@ -32,10 +32,12 @@ Con el workflow de la rama de ajustes y un runner temporal se verificó la firma
 
 Cada runner se registró para un solo trabajo y se retiró al terminar. Estas ejecuciones se hicieron desde la rama del [PR #10](https://github.com/MarshallGomez1103/DYAS-DevSecOps/pull/10); no son una prueba del despliegue automático en `main`.
 
-## Límite del despliegue automático
+## Despliegue automático con tag de prueba
 
-En la ejecución de CD inicial, **Desplegar y verificar** y **Reversión manual** aparecieron omitidos. Posteriormente se configuró el environment `produccion` y se probaron las reversiones manuales descritas arriba. Aún no hay evidencia de despliegue automático, prueba de humo o SLO ejecutados en el job **Desplegar y verificar**, ni de un tag Git de versión desplegado.
+En la ejecución de CD inicial, **Desplegar y verificar** y **Reversión manual** aparecieron omitidos. Más adelante se creó el tag Git `v0.0.1` sobre la rama del PR #10. El primer intento de despliegue quedó en espera de un runner y GitHub lo canceló tras 24 horas. En el [segundo intento](https://github.com/MarshallGomez1103/DYAS-DevSecOps/actions/runs/41238550171/attempts/2), el runner temporal verificó la firma de la imagen, la desplegó y completó la prueba de humo y el SLO. La versión observada fue `0.0.1+sha.04d31f6`.
 
-Se preparó una configuración para separar los contenedores y el volumen del despliegue de los usados en el entorno local, y limitar los puertos a la máquina. En una prueba local de esta configuración se desplegaron `reservas:v1` y `reservas:v2`, pasaron las pruebas de humo y se revirtió a `v1`. En 30 segundos, k6 registró 816 comprobaciones exitosas y p95 de 8,07 ms. El cambio está pendiente de integración en el [PR #10](https://github.com/MarshallGomez1103/DYAS-DevSecOps/pull/10); esta prueba no equivale a una ejecución desde GitHub.
+La prueba k6 registró 815 comprobaciones exitosas de 815, 0 % de peticiones fallidas y una latencia p95 de 13,03 ms. La ejecución publicó el artefacto `reporte-slo`. El runner se retiró al finalizar y la activación temporal del despliegue se deshabilitó.
 
-El workflow prevé comprobar la firma antes del despliegue automático y revertir si falla la verificación. La publicación exitosa en GHCR no demuestra por sí sola que esos pasos automáticos se hayan ejecutado.
+La configuración separa los contenedores y el volumen del despliegue de los usados en el entorno local, y limita los puertos a la máquina. En una prueba local anterior se desplegaron `reservas:v1` y `reservas:v2`, pasaron las pruebas de humo y se revirtió a `v1`. En 30 segundos, k6 registró 816 comprobaciones exitosas y p95 de 8,07 ms. La configuración sigue pendiente de integración en el [PR #10](https://github.com/MarshallGomez1103/DYAS-DevSecOps/pull/10); la ejecución del tag demuestra el flujo de esa rama, no un despliegue automático posterior a su integración en `main`.
+
+El workflow prevé la reversión automática si falla una verificación; en esta ejecución no se activó porque las comprobaciones pasaron. La reversión manual comprobada se describe en la sección anterior.
