@@ -41,3 +41,5 @@ El escenario de [`perf/slo.js`](https://github.com/MarshallGomez1103/DYAS-DevSec
 ![Resultado local de la prueba k6](https://raw.githubusercontent.com/wiki/MarshallGomez1103/DYAS-DevSecOps/imagenes/slo-local.png)
 
 Este resultado corresponde a una prueba local corta, con la aplicación y PostgreSQL en contenedores. No es una medición del job de despliegue de GitHub Actions: ese job se omitió y no hay un `reporte-slo` de despliegue remoto para esta ejecución. En la primera prueba local, k6 no podía leer el script bajo SELinux; el montaje `:ro,z` permitió la lectura. El cambio se integró mediante el [PR #1](https://github.com/MarshallGomez1103/DYAS-DevSecOps/pull/1).
+
+En una ejecución posterior de GitHub Actions, el [segundo intento de CD con el tag `v0.0.1`](https://github.com/MarshallGomez1103/DYAS-DevSecOps/actions/runs/41238550171/attempts/2) ejecutó k6 contra el entorno desplegado: p95 de **13,03 ms**, 0 % de peticiones fallidas y 815 de 815 comprobaciones satisfactorias. La ejecución publicó el artefacto `reporte-slo`. Esta prueba corresponde a la rama de ajustes, que se cerró sin integrar en `main`.
