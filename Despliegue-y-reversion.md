@@ -38,6 +38,12 @@ En la ejecución de CD inicial, **Desplegar y verificar** y **Reversión manual*
 
 La prueba k6 registró 815 comprobaciones exitosas de 815, 0 % de peticiones fallidas y una latencia p95 de 13,03 ms. La ejecución publicó el artefacto `reporte-slo`. El runner se retiró al finalizar y la activación temporal del despliegue se deshabilitó.
 
-La configuración separa los contenedores y el volumen del despliegue de los usados en el entorno local, y limita los puertos a la máquina. En una prueba local anterior se desplegaron `reservas:v1` y `reservas:v2`, pasaron las pruebas de humo y se revirtió a `v1`. En 30 segundos, k6 registró 816 comprobaciones exitosas y p95 de 8,07 ms. La configuración sigue pendiente de integración en el [PR #10](https://github.com/MarshallGomez1103/DYAS-DevSecOps/pull/10); la ejecución del tag demuestra el flujo de esa rama, no un despliegue automático posterior a su integración en `main`.
+La configuración separa los contenedores y el volumen del despliegue de los usados en el entorno local, y limita los puertos a la máquina. En una prueba local anterior se desplegaron `reservas:v1` y `reservas:v2`, pasaron las pruebas de humo y se revirtió a `v1`. En 30 segundos, k6 registró 816 comprobaciones exitosas y p95 de 8,07 ms. El [PR #10](https://github.com/MarshallGomez1103/DYAS-DevSecOps/pull/10) se cerró sin integrar; la ejecución del tag demuestra el flujo de esa rama, no un despliegue automático en `main`.
 
 El workflow prevé la reversión automática si falla una verificación; en esta ejecución no se activó porque las comprobaciones pasaron. La reversión manual comprobada se describe en la sección anterior.
+
+## Estado al cierre
+
+El [PR #10](https://github.com/MarshallGomez1103/DYAS-DevSecOps/pull/10) se cerró sin integrar porque la revisión de Copilot no proporcionó la aprobación requerida: señaló que faltaba validar interrupciones, persistencia del espacio de trabajo y compatibilidad de volúmenes. Por tanto, la ejecución exitosa del tag demuestra el flujo probado en ese commit, pero no acredita esas situaciones ni la integración del cambio en `main`.
+
+Al terminar se retiraron los runners temporales, se desactivó la variable de despliegue y se eliminaron los contenedores locales del taller. Los volúmenes de PostgreSQL se conservaron. La aplicación no permanece desplegada localmente.
